@@ -1,81 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Priyanshu Kumar | Official Personal Website</title>
-  <meta name="description" content="Personal website and photo of Priyanshu Kumar.">
-  <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Priyanshu Kumar">
-  <meta property="og:description" content="Personal website of Priyanshu Kumar.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="priyanshu.png">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: Arial, sans-serif; color: #222;
-      background: #f3f5f8; min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px;
-    }
-    main {
-      width: 100%; max-width: 720px; background: white; text-align: center;
-      padding: 28px; border-radius: 18px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.10);
-    }
-    img {
-      display: block; width: 100%; max-width: 420px; height: auto;
-      margin: 0 auto 22px; border-radius: 12px;
-    }
-    h1 { margin: 8px 0; font-size: clamp(28px, 5vw, 42px); }
-    p { line-height: 1.6; color: #555; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Priyanshu World</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f3f6ff;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:white;padding:25px 18px 22px;border-radius:0 0 26px 26px}
+header h1{margin:0;font-size:27px}header p{margin:6px 0 0;color:#dbeafe}
+main{max-width:720px;margin:auto;padding:16px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile, .panel{background:white;border-radius:18px;padding:16px;box-shadow:0 4px 16px #1e3a8a12}
+.tile{border:0;text-align:left;font-size:17px;font-weight:700;color:var(--ink);min-height:105px}
+.tile span{display:block;font-size:28px;margin-bottom:8px}
+.panel{margin-top:14px}.panel h2{margin:0 0 12px;font-size:20px}
+button.action{background:var(--blue);color:white;border:0;border-radius:12px;padding:11px 15px;font-size:15px;margin:5px 5px 5px 0}
+button.light{background:#e8efff;color:#173477}
+.quote{font-size:18px;line-height:1.7;background:#f2f6ff;padding:15px;border-radius:14px;margin:10px 0}
+.small{color:#64748b;font-size:13px}.hidden{display:none}.answer{font-weight:700;color:#166534;margin-top:10px}
+nav{display:flex;gap:8px;overflow:auto;margin:14px 0}nav button{white-space:nowrap}
+footer{text-align:center;color:#64748b;font-size:12px;padding:24px}
+</style>
 </head>
 <body>
-  <main>
-    <img src="priyanshu.png" alt="Photo of Priyanshu Kumar">
-    <br><br>
-<h2>My New Photo</h2>
-<img src="IMG-20261024-WA0097.jpg"
-     alt="Priyanshu Kumar"
-     width="300">
-    <h1>Priyanshu Kumar</h1>
-    <p>Welcome to my personal website.</p>
-    <section style="padding:25px; text-align:center;
-background:#f1f5f9; border-radius:15px;">
+<header><h1>✨ Priyanshu World</h1><p>शायरी • गेम • पहेलियाँ • मनोरंजन</p></header>
+<main>
+<div class="tiles">
+<button class="tile" onclick="show('love')"><span>❤️</span>प्यार भरी शायरी</button>
+<button class="tile" onclick="show('sad')"><span>💔</span>दर्द भरी शायरी</button>
+<button class="tile" onclick="show('funny')"><span>😂</span>मजेदार शायरी</button>
+<button class="tile" onclick="show('riddle')"><span>🧩</span>पहेलियाँ</button>
+<button class="tile" onclick="show('quiz')"><span>🧠</span>ज्ञान क्विज़</button>
+<button class="tile" onclick="show('game')"><span>🎮</span>नंबर गेम</button>
+</div>
 
-<h1>👋 About Me</h1>
+<section id="home" class="panel">
+<h2>आपका स्वागत है! 👋</h2>
+<p>Priyanshu World में आपका स्वागत है। अपनी पसंद की शायरी पढ़ें और छोटे-छोटे गेम खेलें।</p>
+<p class="small">यह ऐप अभी शुरुआती संस्करण है। आगे इसमें और शायरी, गेम और सुविधाएँ जोड़ी जा सकती हैं।</p>
+</section>
 
-<h2>Priyanshu Kumar</h2>
-
-<p>
-Hello! My name is Priyanshu Kumar.
-I am from India and I study in Class 11.
-I am a student who loves learning new things.
-</p>
-
-<h2>📚 My Education</h2>
-<p>Class: 11th</p>
-<p>Favourite Subject: Mathematics</p>
-
-<h2>❤️ My Hobbies</h2>
-<p>Playing Cricket 🏏<br>
-Learning English 📖</p>
-
-<h2>⭐ My Favourite Things</h2>
-<p>
-Favourite Sport: Cricket<br>
-Favourite Colour: White<br>
-Favourite Season: Winter
-</p>
-
-<h2>🎯 My Goal</h2>
-<p>
-My dream is to become a Mathematics Teacher.
-I want to educate students and make a better society.
-</p>
-
-  </section>
-  </main>
-</body>
-</html>
+<section id="content" class="panel hidden">
+<h2 id="heading">शायरी</h2>
+<div id="body"></div>
+<button class="action light" onclick="goHome()">← मुख्य पेज</button>
+</section>
+</main>
+<footer>Made with ❤️ • Priyanshu World</footer>
+<script>
+const data={
+love:["तेरी मुस्कान से शुरू होती है मेरी हर खुशी,<n>तू साथ रहे तो खूबसूरत लगे ज़िंदगी।","कुछ रिश्ते शब्दों के मोहताज नहीं होते,<n>बस दिल से निभाए जाते हैं।","चाँद की रोशनी भी फीकी लगती है कभी-कभी,<n>जब किसी अपने की मुस्कान सामने होती है।"],
+sad:["खामोशी भी बहुत कुछ कह जाती है,<n>जब सुनने वाला कोई अपना नहीं होता।","वक़्त बदलता है, लोग भी बदल जाते हैं,<n>कुछ यादें फिर भी साथ रह जाती हैं।","हर बात बताना जरूरी नहीं होता,<n>कुछ एहसास दिल में ही अच्छे लगते हैं।"],
+funny:["पढ़ने बैठे तो नींद ने दस्तक दे दी,<n>किताब खोली तो सपनों ने छुट्टी दे दी।","दिल तो बच्चा है जी, पर जेब अभी खाली है,<n>ख्वाबों में बिरयानी, थाली में दाल ही दाल है।","मोबाइल से इतना प्यार हो गया है,<n>चार्जर भी अब परिवार हो गया है।"]
+};
+const riddles=[
+["ऐसी कौन-सी चीज़ है जो पानी पीते ही मर जाती है?","आग"],
+["वह क्या है जो जितना बढ़ता है, उतना कम दिखाई देता है?","अंधेरा"],
+["ऐसी कौन-सी चीज़ है जिसके दाँत हैं, पर काटती नहीं?","कंघी"]
+];
+let riddleIndex=0,number=Math.floor(Math.random()*10)+1;
+function goHome(){document.getElementById('content').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
+function show(type){
+ document.getElementById('home').classList.add('hidden');
+ const sec=document.getElementById('content');sec.classList.remove('hidden');
+ const h=document.getElementById('heading'),b=document.getElementById('body');b.innerHTML='';
+ if(data[type]){
+  h.textContent=({love:'प्यार भरी शायरी',sad:'दर्द भरी शायरी',funny:'मजेदार शायरी'})[type];
+  data[type].forEach(q=>{let d=document.createElement('div');d.className='quote';d.textContent=q.replace('<n>','\n');b.appendChild(d)});
+  let btn=document.createElement('button');btn.className='action';btn.textContent='शायरी कॉपी करें';btn.onclick=()=>navigator.clipboard?.writeText(data[type].join('\n\n'));b.appendChild(btn);
+ }else if(type==='riddle'){
+  h.textContent='पहेलियाँ';let item=riddles[riddleIndex%riddles.length];riddleIndex++;
+  b.innerHTML='<div class="quote">'+item[0]+'</div><button class="action" onclick="document.getElementById(\\'ans\\').classList.remove(\\'hidden\\')">जवाब देखें</button><div id="ans" class="answer hidden">जवाब: '+item[1]+'</div>';
+ }else if(type==='quiz'){
+  h.textContent='ज्ञान क्विज़';b.innerHTML='<div class="quote">भारत की राजधानी क्या है?</div><button class="action light" onclick="check(this,false)">मुंबई</button><button class="action light" onclick="check(this,true)">नई दिल्ली</button><button class="action light" onclick="check(this,false)">कोलकाता</button><div id="result" class="answer"></div>';
+ }else{
+  h.textContent='नंबर गेम';number=Math.floor(Math.random()*10)+1;
+  b.innerHTML='<p>मैंने 1 से 10 के बीच एक नंबर सोचा है। अपना अनुमान चुनो:</p><div>'+Array.from({length:10},(_,i)=>'<button class="action light" onclick="guess('+(i+1)+')">'+(i+1)+'</button>').join('')+'</div><div id="result" class="answer"></div><button class="action" onclick="show(\\'game\\')">नया नंबर</button>';
+ }
+}
+function check(el,ok){document.getElementById('result').textContent=ok?'सही जवाब! बहुत खूब 🎉':'फिर कोशिश करो!'}
+function guess(n){document.getElementById('result').textContent=n===number?'बिल्कुल सही! 🎉':'यह नंबर नहीं है, फिर कोशिश करो।'}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
