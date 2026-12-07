@@ -50,38 +50,149 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px}
 </main>
 <footer>Made with ❤️ • Priyanshu World</footer>
 <script>
-const data={
-love:["तेरी मुस्कान से शुरू होती है मेरी हर खुशी,<n>तू साथ रहे तो खूबसूरत लगे ज़िंदगी।","कुछ रिश्ते शब्दों के मोहताज नहीं होते,<n>बस दिल से निभाए जाते हैं।","चाँद की रोशनी भी फीकी लगती है कभी-कभी,<n>जब किसी अपने की मुस्कान सामने होती है।"],
-sad:["खामोशी भी बहुत कुछ कह जाती है,<n>जब सुनने वाला कोई अपना नहीं होता।","वक़्त बदलता है, लोग भी बदल जाते हैं,<n>कुछ यादें फिर भी साथ रह जाती हैं।","हर बात बताना जरूरी नहीं होता,<n>कुछ एहसास दिल में ही अच्छे लगते हैं।"],
-funny:["पढ़ने बैठे तो नींद ने दस्तक दे दी,<n>किताब खोली तो सपनों ने छुट्टी दे दी।","दिल तो बच्चा है जी, पर जेब अभी खाली है,<n>ख्वाबों में बिरयानी, थाली में दाल ही दाल है।","मोबाइल से इतना प्यार हो गया है,<n>चार्जर भी अब परिवार हो गया है।"]
+
+<script>
+const data = {
+  love: [
+    "तेरी मुस्कान से शुरू होती है मेरी हर खुशी,\nतू साथ रहे तो खूबसूरत लगे ज़िंदगी।",
+    "कुछ रिश्ते शब्दों के मोहताज नहीं होते,\nबस दिल से निभाए जाते हैं।",
+    "चाँद की रोशनी भी फीकी लगती है कभी-कभी,\nजब किसी अपने की मुस्कान सामने होती है।"
+  ],
+  sad: [
+    "खामोशी भी बहुत कुछ कह जाती है,\nजब सुनने वाला कोई अपना नहीं होता।",
+    "वक़्त बदलता है, लोग भी बदल जाते हैं,\nकुछ यादें फिर भी साथ रह जाती हैं।",
+    "हर बात बताना जरूरी नहीं होता,\nकुछ एहसास दिल में ही अच्छे लगते हैं।"
+  ],
+  funny: [
+    "पढ़ने बैठे तो नींद ने दस्तक दे दी,\nकिताब खोली तो सपनों ने छुट्टी दे दी।",
+    "दिल तो बच्चा है जी, पर जेब अभी खाली है,\nख्वाबों में बिरयानी, थाली में दाल ही दाल है।",
+    "मोबाइल से इतना प्यार हो गया है,\nचार्जर भी अब परिवार हो गया है।"
+  ]
 };
-const riddles=[
-["ऐसी कौन-सी चीज़ है जो पानी पीते ही मर जाती है?","आग"],
-["वह क्या है जो जितना बढ़ता है, उतना कम दिखाई देता है?","अंधेरा"],
-["ऐसी कौन-सी चीज़ है जिसके दाँत हैं, पर काटती नहीं?","कंघी"]
+
+const riddles = [
+  ["ऐसी कौन-सी चीज़ है जो पानी पीते ही मर जाती है?", "आग"],
+  ["वह क्या है जो जितना बढ़ता है, उतना कम दिखाई देता है?", "अंधेरा"],
+  ["ऐसी कौन-सी चीज़ है जिसके दाँत हैं, पर काटती नहीं?", "कंघी"]
 ];
-let riddleIndex=0,number=Math.floor(Math.random()*10)+1;
-function goHome(){document.getElementById('content').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
-function show(type){
- document.getElementById('home').classList.add('hidden');
- const sec=document.getElementById('content');sec.classList.remove('hidden');
- const h=document.getElementById('heading'),b=document.getElementById('body');b.innerHTML='';
- if(data[type]){
-  h.textContent=({love:'प्यार भरी शायरी',sad:'दर्द भरी शायरी',funny:'मजेदार शायरी'})[type];
-  data[type].forEach(q=>{let d=document.createElement('div');d.className='quote';d.textContent=q.replace('<n>','\n');b.appendChild(d)});
-  let btn=document.createElement('button');btn.className='action';btn.textContent='शायरी कॉपी करें';btn.onclick=()=>navigator.clipboard?.writeText(data[type].join('\n\n'));b.appendChild(btn);
- }else if(type==='riddle'){
-  h.textContent='पहेलियाँ';let item=riddles[riddleIndex%riddles.length];riddleIndex++;
-  b.innerHTML='<div class="quote">'+item[0]+'</div><button class="action" onclick="document.getElementById(\\'ans\\').classList.remove(\\'hidden\\')">जवाब देखें</button><div id="ans" class="answer hidden">जवाब: '+item[1]+'</div>';
- }else if(type==='quiz'){
-  h.textContent='ज्ञान क्विज़';b.innerHTML='<div class="quote">भारत की राजधानी क्या है?</div><button class="action light" onclick="check(this,false)">मुंबई</button><button class="action light" onclick="check(this,true)">नई दिल्ली</button><button class="action light" onclick="check(this,false)">कोलकाता</button><div id="result" class="answer"></div>';
- }else{
-  h.textContent='नंबर गेम';number=Math.floor(Math.random()*10)+1;
-  b.innerHTML='<p>मैंने 1 से 10 के बीच एक नंबर सोचा है। अपना अनुमान चुनो:</p><div>'+Array.from({length:10},(_,i)=>'<button class="action light" onclick="guess('+(i+1)+')">'+(i+1)+'</button>').join('')+'</div><div id="result" class="answer"></div><button class="action" onclick="show(\\'game\\')">नया नंबर</button>';
- }
+
+let riddleIndex = 0;
+let number = 0;
+
+function goHome() {
+  document.getElementById("content").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
 }
-function check(el,ok){document.getElementById('result').textContent=ok?'सही जवाब! बहुत खूब 🎉':'फिर कोशिश करो!'}
-function guess(n){document.getElementById('result').textContent=n===number?'बिल्कुल सही! 🎉':'यह नंबर नहीं है, फिर कोशिश करो।'}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+function makeButton(text, callback, light = false) {
+  const btn = document.createElement("button");
+  btn.className = light ? "action light" : "action";
+  btn.textContent = text;
+  btn.addEventListener("click", callback);
+  return btn;
+}
+
+function show(type) {
+  document.getElementById("home").classList.add("hidden");
+
+  const sec = document.getElementById("content");
+  sec.classList.remove("hidden");
+
+  const h = document.getElementById("heading");
+  const b = document.getElementById("body");
+  b.innerHTML = "";
+
+  if (data[type]) {
+    h.textContent = {
+      love: "❤️ प्यार भरी शायरी",
+      sad: "💔 दर्द भरी शायरी",
+      funny: "😂 मजेदार शायरी"
+    }[type];
+
+    data[type].forEach(q => {
+      const d = document.createElement("div");
+      d.className = "quote";
+      d.style.whiteSpace = "pre-line";
+      d.textContent = q;
+      b.appendChild(d);
+    });
+
+    b.appendChild(makeButton("📋 शायरी कॉपी करें", () => {
+      navigator.clipboard.writeText(data[type].join("\n\n"))
+        .then(() => alert("शायरी कॉपी हो गई!"))
+        .catch(() => alert("कॉपी नहीं हो पाई।"));
+    }));
+
+  } else if (type === "riddle") {
+    h.textContent = "🧩 पहेलियाँ";
+
+    const item = riddles[riddleIndex % riddles.length];
+    riddleIndex++;
+
+    const q = document.createElement("div");
+    q.className = "quote";
+    q.textContent = item[0];
+    b.appendChild(q);
+
+    const ans = document.createElement("div");
+    ans.className = "answer hidden";
+    ans.textContent = "जवाब: " + item[1];
+    b.appendChild(ans);
+
+    b.appendChild(makeButton("जवाब देखें", () => {
+      ans.classList.toggle("hidden");
+    }));
+
+    b.appendChild(makeButton("अगली पहेली", () => show("riddle")));
+
+  } else if (type === "quiz") {
+    h.textContent = "🧠 ज्ञान क्विज़";
+
+    const q = document.createElement("div");
+    q.className = "quote";
+    q.textContent = "भारत की राजधानी क्या है?";
+    b.appendChild(q);
+
+    const result = document.createElement("div");
+    result.className = "answer";
+    b.appendChild(result);
+
+    ["मुंबई", "नई दिल्ली", "कोलकाता"].forEach(option => {
+      b.appendChild(makeButton(option, () => {
+        result.textContent = option === "नई दिल्ली"
+          ? "सही जवाब! बहुत खूब 🎉"
+          : "गलत जवाब! फिर कोशिश करो।";
+      }, true));
+    });
+
+  } else if (type === "game") {
+    h.textContent = "🎮 नंबर गेम";
+    number = Math.floor(Math.random() * 10) + 1;
+
+    const p = document.createElement("p");
+    p.textContent = "मैंने 1 से 10 के बीच एक नंबर सोचा है। सही नंबर चुनो:";
+    b.appendChild(p);
+
+    const result = document.createElement("div");
+    result.className = "answer";
+    b.appendChild(result);
+
+    for (let i = 1; i <= 10; i++) {
+      b.appendChild(makeButton(i, () => {
+        result.textContent = i === number
+          ? "बिल्कुल सही! 🎉"
+          : "गलत नंबर! फिर कोशिश करो।";
+      }, true));
+    }
+
+    b.appendChild(makeButton("नया नंबर खेलें", () => show("game")));
+  }
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body></html>
