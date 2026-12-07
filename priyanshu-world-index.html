@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Priyanshu World</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23172554'/%3E%3Ctext x='50' y='67' font-size='58' text-anchor='middle'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f2f5ff;--ink:#172033}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#101b45,#2563eb);color:white;padding:25px 18px 23px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:13px;max-width:760px;margin:auto}
+.logo{width:58px;height:58px;border-radius:18px;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-size:34px;box-shadow:0 5px 18px #0002}
+header h1{margin:0;font-size:27px}header p{margin:5px 0 0;color:#dbeafe}
+main{max-width:760px;margin:auto;padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile,.panel{background:white;border-radius:19px;box-shadow:0 5px 18px #17255412}
+.tile{border:1px solid #e7ecfb;text-align:left;font-size:17px;font-weight:750;color:var(--ink);min-height:112px;padding:16px;cursor:pointer}
+.tile span{display:block;font-size:30px;margin-bottom:7px}
+.tile small{display:block;color:#64748b;font-size:12px;font-weight:500;margin-top:4px}
+.panel{margin-top:15px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:21px}
+.quote{font-size:18px;line-height:1.8;background:#f1f5ff;padding:15px;border-radius:15px;margin:11px 0;white-space:pre-line}
+.action{background:var(--blue);color:white;border:0;border-radius:12px;padding:11px 15px;font-size:15px;margin:5px 5px 5px 0;cursor:pointer}
+.light{background:#e8efff;color:#173477}
+.hidden{display:none!important}
+.answer{font-weight:700;color:#166534;margin:12px 0;line-height:1.6}
+.small{color:#64748b;font-size:13px}
+.progress{height:8px;background:#e5eaf7;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:#2563eb;width:0}
+footer{text-align:center;color:#64748b;font-size:12px;padding:25px}
+button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:360px){.tile{font-size:15px;padding:12px}.tile span{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✨</div><div><h1>Priyanshu World</h1><p>शायरी • पहेलियाँ • क्विज़ • गेम</p></div></div></header>
+<main>
+<div class="tiles" id="tiles">
+<button class="tile" data-type="love"><span>❤️</span>प्यार भरी शायरी<small>50 शायरियाँ</small></button>
+<button class="tile" data-type="sad"><span>💔</span>दर्द भरी शायरी<small>50 शायरियाँ</small></button>
+<button class="tile" data-type="funny"><span>😂</span>मजेदार शायरी<small>50 शायरियाँ</small></button>
+<button class="tile" data-type="riddle"><span>🧩</span>पहेलियाँ<small>30 पहेलियाँ</small></button>
+<button class="tile" data-type="quiz"><span>🧠</span>ज्ञान क्विज़<small>30 सवाल</small></button>
+<button class="tile" data-type="games"><span>🎮</span>गेम ज़ोन<small>3 मजेदार गेम</small></button>
+</div>
+<section class="panel" id="home"><h2>आपका स्वागत है! 👋</h2><p>Priyanshu World में आपका स्वागत है। अपनी पसंद की शायरी पढ़ें, पहेलियाँ सुलझाएँ और ज्ञान क्विज़ खेलें।</p><p class="small">यह ऐप मोबाइल और कंप्यूटर दोनों पर काम करने के लिए बनाया गया है।</p></section>
+<section class="panel hidden" id="content"><h2 id="heading"></h2><div id="body"></div><button class="action light" id="back">← मुख्य पेज</button></section>
+</main>
+<footer>✨ Made with ❤️ • Priyanshu World</footer>
+<script>
+const shayari = {
+love: [
+"तेरी मुस्कान से रोशन मेरी हर शाम रहे,\nतेरे चेहरे पर हमेशा खुशियों का नाम रहे।",
+"कुछ बातें लफ़्ज़ों में कही नहीं जातीं,\nकुछ यादें दिल से कभी मिटाई नहीं जातीं।",
+"चाँद भी फीका लगे तेरी मुस्कान के सामने,\nखुशियाँ ठहर जाएँ तेरे आने के बहाने।",
+"दिल की किताब में एक नाम खास रहता है,\nदूर होकर भी जो हर पल पास रहता है।",
+"तेरी हँसी से दिन मेरा सँवर जाता है,\nउदास मौसम भी खिलकर निखर जाता है।",
+"रास्ते कितने भी हों, मंज़िल प्यारी लगती है,\nसच्चे साथ में हर मुश्किल आसान लगती है।",
+"फूलों की खुशबू जैसे बागों में रहती है,\nवैसे ही अच्छी याद दिलों में रहती है।",
+"हर सुबह नई उम्मीद लेकर आती है,\nतेरी याद चुपके से मुस्कान दे जाती है।",
+"सितारों से सजी रात सुहानी लगती है,\nअपनों की बात हमेशा प्यारी लगती है।",
+"नज़रें मिलें तो मौसम बदल सा जाता है,\nएक प्यारा सा पल यादगार बन जाता है।",
+"दिल में जगह देना आसान नहीं होता,\nहर कोई अपना मेहमान नहीं होता।",
+"खुशियों का कोई मोल नहीं होता,\nअपनों का साथ अनमोल होता है।",
+"तेरे नाम से शुरू हो मेरी हर दुआ,\nखुश रहे तू, बस यही है आरज़ू।",
+"हवा भी आज कुछ पैगाम लाई है,\nलगता है कोई प्यारी याद फिर आई है।",
+"मुस्कान छोटी हो या बड़ी, कमाल करती है,\nकिसी के दिन को पल में खुशहाल करती है।",
+"सादगी में भी अलग पहचान होती है,\nअच्छे दिलों की अपनी शान होती है।",
+"दिल से निकली बात असर कर जाती है,\nसच्ची भावना हर दूरी भर जाती है।",
+"हर पल को खूबसूरत बनाया जा सकता है,\nप्यार से हर रिश्ता निभाया जा सकता है।",
+"रिश्तों की मिठास बातों से नहीं,\nछोटी-छोटी परवाह से बढ़ती है।",
+"तेरी यादों का मौसम बड़ा सुहाना है,\nदिल को हर पल बस मुस्कुराना है।",
+"किताबों में नहीं मिलता ऐसा सुकून,\nअपनों की हँसी में मिलता है जुनून।",
+"एक अच्छी बात दिल जीत लेती है,\nएक प्यारी मुस्कान दिन बदल देती है।",
+"फासले चाहे जितने भी आ जाएँ,\nअच्छे रिश्ते दिल में जगह बनाएँ।",
+"हर खुशी का रास्ता आसान नहीं होता,\nपर साथ हो तो सफर अनजान नहीं होता।",
+"सूरज की किरणों सा उजाला रहे,\nतेरे जीवन में खुशियों का मेला रहे।",
+"दिल की दुनिया में उजाला रखिए,\nहर रिश्ते में थोड़ा प्यार रखिए।",
+"प्यारी यादें कभी पुरानी नहीं होतीं,\nसच्ची खुशियाँ कभी बेगानी नहीं होतीं।",
+"मौसम बदलें तो बदलने दो रंग,\nअच्छे लोगों का साथ रहे हर संग।",
+"छोटी सी बात भी खास बन जाती है,\nजब उसमें अपनेपन की मिठास आ जाती है।",
+"हर दिन एक नई कहानी लिखता है,\nजो मुस्कुराता है वही आगे बढ़ता है।",
+"तेरी बातों में अपनापन नजर आता है,\nइसी से तो दिल को सुकून मिल जाता है।",
+"खुशियों को बाँटने से वे बढ़ जाती हैं,\nमुस्कानें चेहरे पर खुद चढ़ जाती हैं।",
+"न कोई दिखावा, न कोई बहाना,\nबस अच्छा दिल और प्यारा जमाना।",
+"जो दिल से सम्मान करना जानता है,\nवही हर रिश्ते की कीमत पहचानता है।",
+"चमक चेहरे से नहीं, व्यवहार से आती है,\nअच्छाई हर इंसान को खास बनाती है।",
+"प्यार का मतलब सिर्फ कहना नहीं,\nमुश्किल में साथ निभाना भी है।",
+"आसमान में तारे हजार सही,\nअपनों की जगह मगर एक ही सही।",
+"हर मुलाकात याद बन जाती है,\nजब बात दिल से दिल तक जाती है।",
+"सपनों को उम्मीदों से सजाए रखना,\nदिल में अच्छाई हमेशा बनाए रखना।",
+"जीवन की राह में फूल खिलते रहें,\nअपने सभी यूँ ही हँसते रहें।",
+"तेरी खुशी में मेरी खुशी का पता है,\nअपनों का साथ ही सबसे बड़ी दुआ है।",
+"अच्छे लम्हे तस्वीर नहीं माँगते,\nवे दिल में खुद जगह बना लेते हैं।",
+"सच्चे मन से जो रिश्ता निभाता है,\nवह हर दिल में जगह बनाता है।",
+"रोज़ नया सूरज नई रोशनी लाए,\nतेरे हर सपने को मंज़िल मिल जाए।",
+"बातों में मिठास और दिल में उजाला रखो,\nहर किसी के लिए अच्छा ख्याल रखो।",
+"मिलना बिछड़ना समय का हिस्सा है,\nअच्छी यादों का दिल में हमेशा किस्सा है।",
+"खुश रहना भी एक खूबसूरत कला है,\nमुस्कुराता चेहरा सबसे प्यारा गहना है।",
+"अपनों की दुआ साथ चलती रहे,\nहर राह पर खुशियाँ मिलती रहें।",
+"दिल साफ हो तो पहचान बन जाती है,\nसादगी भी सबसे बड़ी शान बन जाती है।",
+"आज का दिन भी मुस्कान से सजाएँ,\nछोटी खुशियों का जश्न मनाएँ।"
+],
+sad: [
+"खामोशी भी कभी कहानी कह जाती है,\nजब बात दिल में रहकर रह जाती है।",
+"वक़्त के साथ लोग बदल जाते हैं,\nकुछ लम्हे फिर भी याद आते हैं।",
+"हर दर्द को शब्द मिलें जरूरी नहीं,\nहर बात सबको बताना जरूरी नहीं।",
+"यादों का अपना एक संसार होता है,\nजहाँ बीता पल बार-बार होता है।",
+"कभी-कभी चुप रहना बेहतर लगता है,\nजब समझाने से भी कुछ नहीं बदलता है।",
+"मौसम की तरह हालात बदलते रहते हैं,\nकुछ चेहरे यादों में चलते रहते हैं।",
+"जो बातें अधूरी रह जाती हैं,\nवे अक्सर यादों में लौट आती हैं।",
+"हर मुस्कान के पीछे कहानी नहीं होती,\nहर चुप्पी में परेशानी नहीं होती।",
+"समय सबको कुछ सिखा जाता है,\nकौन अपना है यह बता जाता है।",
+"कुछ रास्ते अकेले तय करने पड़ते हैं,\nकुछ जवाब खुद ही समझने पड़ते हैं।",
+"बीते कल को लौटाया नहीं जाता,\nहर रिश्ते को बचाया नहीं जाता।",
+"कभी उम्मीदें भी थक जाती हैं,\nजब कोशिशें जवाब नहीं पाती हैं।",
+"दिल की बात दिल में रह गई,\nएक प्यारी सी शाम गुजर गई।",
+"यादों की बारिश रुकती नहीं,\nपुरानी बातें कभी झुकती नहीं।",
+"किसी की कमी महसूस होती है,\nजब हर खुशी अधूरी लगती है।",
+"हर कहानी का अंत एक जैसा नहीं,\nहर अपना हमेशा पास हो ऐसा नहीं।",
+"वक़्त ने चुप रहना सिखा दिया,\nहर बात पर हँसना सिखा दिया।",
+"कुछ लम्हे तस्वीरों में रह जाते हैं,\nकुछ लोग दुआओं में रह जाते हैं।",
+"मन की बातें कहना आसान नहीं,\nहर सुनने वाला अपना मेहरबान नहीं।",
+"रात ढलती है तो सवेरा आता है,\nमुश्किल समय भी गुजर जाता है।",
+"जो बीत गया उसे जाने दो,\nनए कल को मुस्कुराने दो।",
+"कभी-कभी दूरी जरूरी हो जाती है,\nतभी रिश्तों की कीमत समझ आती है।",
+"हर जवाब मिल जाए जरूरी नहीं,\nहर सवाल का हल हो जरूरी नहीं।",
+"आँखों में सपने बाकी रहते हैं,\nचाहे रास्ते कितने भी कठिन रहते हैं।",
+"कुछ यादें दिल को छू जाती हैं,\nबिना आवाज़ के बहुत कुछ कह जाती हैं।",
+"अपने मन को थोड़ा आराम देना,\nहर बात का खुद को इल्जाम न देना।",
+"अधूरी बातों का भी मान होता है,\nहर खामोशी में एक अरमान होता है।",
+"कल की चिंता में आज न खोना,\nअपने मन को कभी अकेला न होना।",
+"कभी बादल भी छँट जाते हैं,\nउदास दिन भी बदल जाते हैं।",
+"दूरी से रिश्ते खत्म नहीं होते,\nअगर दिल में सम्मान कम नहीं होते।",
+"समय के पन्ने पलटते रहना,\nउम्मीद का दीप जलाते रहना।",
+"हर मोड़ पर आसान राह नहीं मिलती,\nहर चाहत को मंज़िल नहीं मिलती।",
+"कुछ लोग सबक बनकर आते हैं,\nजीवन को नया अर्थ सिखाते हैं।",
+"खुद पर भरोसा बनाए रखना,\nबुरे दिनों में भी मुस्कुराते रहना।",
+"बीती बातों से सीख लिया करो,\nआगे बढ़ने का हुनर रख लिया करो।",
+"मन उदास हो तो खुली हवा में जाना,\nखुद से प्यार करना, मुस्कुराना।",
+"रिश्ते समय और सम्मान माँगते हैं,\nसिर्फ वादे नहीं, काम माँगते हैं।",
+"कभी चुप्पी भी जरूरी होती है,\nमन को अपनी सुननी होती है।",
+"हर रात के बाद सुबह आती है,\nउम्मीद फिर से राह दिखाती है।",
+"जो मिला उसका शुक्र मनाना,\nजो छूटा उसे सीख बनाना।",
+"खुद को कम कभी मत समझना,\nअपनी अच्छाई को हमेशा परखना।",
+"यादों को मुस्कान में बदलना सीखो,\nहर मुश्किल से आगे निकलना सीखो।",
+"कुछ दिन बस गुजर जाने देते हैं,\nमन को थोड़ा संभल जाने देते हैं।",
+"हर मौसम एक सा नहीं रहता,\nहर बादल आसमान में नहीं रहता।",
+"अपनी राह खुद बनानी पड़ती है,\nकभी-कभी हिम्मत जगानी पड़ती है।",
+"जो आज कठिन लगता है, कल आसान होगा,\nलगातार प्रयास से नया मुकाम होगा।",
+"दर्द की बातों से पहचान न बनाओ,\nअपनी खुशियों का नया आसमान बनाओ।",
+"दिल को उम्मीदों से भरकर रखना,\nअच्छे कल का सपना देखकर रखना।",
+"बीते पल बस याद बन जाते हैं,\nनए पल नई राह दिखाते हैं।"
+],
+funny: [
+"पढ़ने बैठे तो नींद ने दस्तक दे दी,\nकिताब खोली तो सपनों ने छुट्टी दे दी।",
+"जेब में पैसे कम, सपने हजार हैं,\nहम भी अपने आप में शानदार हैं।",
+"मोबाइल से इतना प्यार हो गया है,\nचार्जर भी अब परिवार हो गया है।",
+"पढ़ाई का इरादा रोज बनाते हैं,\nकिताब खोलते ही सो जाते हैं।",
+"दोस्तों की महफिल में बड़ा मजा आता है,\nबिल आने पर सबको काम याद आता है।",
+"सुबह उठने का वादा रोज करता हूँ,\nअलार्म बजते ही फिर सो जाता हूँ।",
+"डाइट का प्लान सोमवार से शुरू होगा,\nआज समोसा देखकर दिल मजबूर होगा।",
+"काम करने का मन तो बहुत करता है,\nबस मन काम से थोड़ा डरता है।",
+"परीक्षा आई तो याद आया ज्ञान,\nसाल भर कहाँ था अपना ध्यान!",
+"चाय मिली तो दिन बन जाता है,\nबिस्कुट डूबे तो दिल घबराता है।",
+"नेट धीमा हो तो दुनिया रुक जाती है,\nवीडियो चले तो नींद उड़ जाती है।",
+"हमारी नींद भी बड़ी कमाल है,\nकिताब देखते ही आती बेमिसाल है।",
+"जेब खाली पर स्टाइल नवाबी,\nदोस्तों में अपनी बात लाजवाबी।",
+"होमवर्क कल पर टाल दिया,\nकल ने आकर फिर सवाल दिया।",
+"रिमोट हाथ में आते ही चैनल बदलता हूँ,\nघरवालों के आते ही पढ़ने लगता हूँ।",
+"पिज्जा देखकर भूख बढ़ जाती है,\nसब्जी देखकर याद पढ़ाई आती है।",
+"अलार्म से मेरी पुरानी लड़ाई है,\nउसकी आवाज़ से नींद और गहरी आई है।",
+"दोस्त बोले चल घूमने चलते हैं,\nपैसे पूछे तो घर में रहते हैं।",
+"सेल्फी में चेहरा चमकता है,\nकैमरा बंद हो तो आराम झलकता है।",
+"पढ़ाई और नींद की जंग निराली,\nनींद हमेशा जीतती है मतवाली।",
+"किताबों से रिश्ता गहरा है,\nबस खोलने में थोड़ा पहरा है।",
+"खाने की खुशबू आई तो दौड़े चले आए,\nकाम की आवाज़ आई तो बहाने बनाए।",
+"मम्मी बोली कम फोन चलाओ,\nमैं बोला पहले चार्जर तो लगवाओ।",
+"दोस्तों के वादे बड़े निराले,\nपैसे माँगो तो सब हो जाते हैं मतवाले।",
+"रविवार का दिन बड़ा प्यारा,\nसोने का मिलता है पूरा सहारा।",
+"गर्मी में पंखा सबसे खास,\nबिजली जाए तो टूटे विश्वास।",
+"ठंड में रजाई का प्यार निराला,\nबाहर निकलना लगे बड़ा घोटाला।",
+"काम की लिस्ट बनाई भारी,\nपहले चाय पी, फिर नींद हमारी।",
+"पढ़ने बैठा था इतिहास,\nमोबाइल ने कर दिया सत्यानाश।",
+"हम सीधे-सादे इंसान हैं,\nबस खाने के बड़े दीवान हैं।",
+"कैलकुलेटर भी सोच में पड़ जाता है,\nजब दोस्त उधार का हिसाब बताता है।",
+"पैदल चलना सेहत के लिए अच्छा है,\nपर ऑटो वाला भी अपना सच्चा है।",
+"फोटो खींचने में घंटा लगता है,\nखाना ठंडा हो तो दिल जलता है।",
+"परीक्षा में दिमाग लगाया खूब,\nउत्तर याद आया जब घंटी गई गूँज।",
+"सपने बड़े, बजट छोटा,\nफिर भी अंदाज़ अपना खरा-खोटा।",
+"बारिश आई तो पकौड़े याद आए,\nकिताबों के पन्ने खुद-ब-खुद सो गए।",
+"दोस्त ने कहा राज बताना,\nफिर पूरी दुनिया को सुनाना।",
+"हमारी किस्मत भी बड़ी सयानी,\nछुट्टी के दिन ही आती है मेहमानों की कहानी।",
+"काम शुरू करने से पहले आराम जरूरी,\nयही है हमारी नीति पूरी।",
+"चश्मा ढूँढा पूरे घर में,\nमाथे पर था बड़े असर में।",
+"फोन की बैटरी जब एक पर आती है,\nहर ऐप अचानक जरूरी हो जाती है।",
+"क्लास में नींद का मौसम छाया,\nटीचर ने पूछा तो ज्ञान याद आया।",
+"रास्ते में गोलगप्पे दिख जाएँ,\nतो सारे प्लान बदल जाएँ।",
+"पैसे बचाने निकले बाजार,\nखरीद लाए सामान हजार।",
+"कहते हैं समय बहुत कीमती है,\nइसलिए सोकर बिताना भी नीति है।",
+"दोस्तों संग हँसी का खजाना,\nबिना वजह भी हँसते जाना।",
+"खाली पेट दिमाग न चलता,\nखाना मिले तो सवाल भी हल होता।",
+"पढ़ाई की टेंशन छोड़ो भाई,\nपहले पानी पी लो, फिर चाय बनाई।",
+"हमारा मूड मौसम जैसा,\nखाना मिले तो सबसे अच्छा।",
+"दिन भर काम का इरादा रखते हैं,\nशाम को कहते हैं कल करते हैं।"
+]
+};
+
+const riddles = [
+["ऐसी कौन-सी चीज़ है जो पानी पीते ही मर जाती है?","आग"],
+["वह क्या है जो जितना बढ़ता है, उतना कम दिखाई देता है?","अंधेरा"],
+["ऐसी कौन-सी चीज़ है जिसके दाँत हैं, पर काटती नहीं?","कंघी"],
+["बिना पैरों के चलती है और समय बताती है?","घड़ी"],
+["आपकी चीज़ है, लेकिन दूसरे लोग आपसे ज्यादा इस्तेमाल करते हैं?","आपका नाम"],
+["ऐसी कौन-सी चीज़ है जो लिखती है पर पढ़ती नहीं?","कलम"],
+["किसके पास गर्दन है, सिर नहीं?","बोतल"],
+["कौन-सा फल मीठा भी है और उसका नाम रंग भी है?","संतरा"],
+["ऐसी कौन-सी चीज़ है जो टूटती है पर आवाज़ नहीं करती?","वादा"],
+["एक आँख है पर देख नहीं सकती?","सुई"],
+["जितना निकालो उतना बड़ा होता जाता है?","गड्ढा"],
+["पंख नहीं फिर भी उड़ती है, आँख नहीं फिर भी रुलाती है?","धूल"],
+["कौन सुबह चार, दोपहर दो और शाम तीन पैरों पर चलता है?","मनुष्य (बचपन, जवानी, बुढ़ापा)"],
+["ऐसी कौन-सी चीज़ है जो हमेशा आती है, कभी पहुँचती नहीं?","आने वाला कल"],
+["कौन-सी चीज़ बिना बुलाए आती और बिना बताए चली जाती है?","नींद"],
+["किसमें शहर हैं पर घर नहीं, नदियाँ हैं पर पानी नहीं?","नक्शा"],
+["कौन-सा कमरा है जिसमें दरवाज़ा-खिड़की नहीं?","मशरूम"],
+["कौन-सी चीज़ ऊपर जाती है पर नीचे नहीं आती?","उम्र"],
+["किसके हाथ हैं पर ताली नहीं बजा सकती?","घड़ी"],
+["किसका मुँह है पर बोल नहीं सकता?","घड़ा"],
+["ऐसी कौन-सी चीज़ है जो दिन-रात चलती है पर कहीं जाती नहीं?","घड़ी"],
+["कौन-सी चीज़ काटने पर बढ़ती है?","बाल"],
+["किसका सिर और पूँछ है, शरीर नहीं?","सिक्का"],
+["कौन-सी चीज़ जितनी साफ करो उतनी काली होती है?","ब्लैकबोर्ड"],
+["किसके पत्ते हैं पर पेड़ नहीं?","किताब"],
+["कौन बिना पंख के आसमान में जाता है?","पतंग"],
+["कौन-सी चीज़ सबको रास्ता दिखाती है पर खुद नहीं चलती?","सड़क का संकेत / साइन बोर्ड"],
+["कौन-सी चीज़ खरीदते समय काली, जलाते समय लाल और फेंकते समय सफेद होती है?","कोयला"],
+["किसका पेट भरा हो तो वह हल्का और खाली हो तो भारी लगता है?","गुब्बारा"],
+["ऐसी कौन-सी चीज़ है जिसे जितना बाँटो उतनी बढ़ती है?","ज्ञान"]
+];
+
+const quiz = [
+["भारत की राजधानी क्या है?",["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],1],
+["भारत का राष्ट्रीय पशु कौन है?",["शेर","हाथी","बाघ","घोड़ा"],2],
+["सूर्य किस दिशा से निकलता है?",["पूर्व","पश्चिम","उत्तर","दक्षिण"],0],
+["एक सप्ताह में कितने दिन होते हैं?",["5","6","7","8"],2],
+["भारत का राष्ट्रीय पक्षी कौन है?",["तोता","मोर","कबूतर","कोयल"],1],
+["पृथ्वी का प्राकृतिक उपग्रह कौन है?",["मंगल","सूर्य","चंद्रमा","शुक्र"],2],
+["पानी का रासायनिक सूत्र क्या है?",["CO2","H2O","O2","NaCl"],1],
+["एक वर्ष में सामान्यतः कितने महीने होते हैं?",["10","11","12","13"],2],
+["भारत का राष्ट्रीय फूल कौन-सा है?",["गुलाब","कमल","गेंदा","चमेली"],1],
+["सबसे बड़ा महासागर कौन-सा है?",["हिंद महासागर","अटलांटिक","प्रशांत","आर्कटिक"],2],
+["मानव शरीर में रक्त पंप करने वाला अंग कौन-सा है?",["फेफड़ा","हृदय","गुर्दा","मस्तिष्क"],1],
+["2 × 8 कितना होता है?",["14","15","16","18"],2],
+["कंप्यूटर का मस्तिष्क किसे कहते हैं?",["माउस","कीबोर्ड","CPU","मॉनिटर"],2],
+["भारत का स्वतंत्रता दिवस कब मनाया जाता है?",["26 जनवरी","15 अगस्त","2 अक्टूबर","14 नवंबर"],1],
+["इंद्रधनुष में कितने रंग होते हैं?",["5","6","7","8"],2],
+["पौधे अपना भोजन किस प्रक्रिया से बनाते हैं?",["श्वसन","प्रकाश संश्लेषण","वाष्पीकरण","पाचन"],1],
+["भारत का राष्ट्रीय गान किसने लिखा?",["प्रेमचंद","रवीन्द्रनाथ टैगोर","महात्मा गांधी","सुभाष चंद्र बोस"],1],
+["सबसे हल्की गैस कौन-सी है?",["ऑक्सीजन","नाइट्रोजन","हाइड्रोजन","कार्बन डाइऑक्साइड"],2],
+["त्रिभुज की कितनी भुजाएँ होती हैं?",["2","3","4","5"],1],
+["एक किलो में कितने ग्राम होते हैं?",["100","500","1000","1500"],2],
+["कौन-सा ग्रह लाल ग्रह कहलाता है?",["शुक्र","मंगल","बृहस्पति","शनि"],1],
+["भारत की मुद्रा क्या है?",["डॉलर","रुपया","यूरो","येन"],1],
+["किस विटामिन का स्रोत सूर्य की रोशनी है?",["विटामिन A","विटामिन B","विटामिन C","विटामिन D"],3],
+["ध्वनि किसमें यात्रा नहीं कर सकती?",["हवा","पानी","ठोस","निर्वात"],3],
+["पृथ्वी सूर्य का एक चक्कर लगभग कितने समय में लगाती है?",["24 घंटे","30 दिन","365 दिन","12 घंटे"],2],
+["10 का वर्ग कितना है?",["20","50","100","1000"],2],
+["भारत का राष्ट्रीय वृक्ष कौन-सा है?",["नीम","बरगद","पीपल","आम"],1],
+["किस धातु का रासायनिक चिन्ह Fe है?",["सोना","चाँदी","लोहा","ताँबा"],2],
+["मानव शरीर का सबसे बड़ा अंग कौन-सा है?",["हृदय","त्वचा","फेफड़ा","यकृत"],1],
+["किस दिशा में सूर्य अस्त होता है?",["पूर्व","पश्चिम","उत्तर","दक्षिण"],1]
+];
+
+let riddleIndex=0, quizIndex=0, score=0, quizLocked=false, secret=0, attempts=0, mathScore=0, mathA=0, mathB=0;
+const $=id=>document.getElementById(id);
+const home=$("home"),content=$("content"),heading=$("heading"),body=$("body");
+function openPage(title){home.classList.add("hidden");content.classList.remove("hidden");heading.textContent=title;body.innerHTML="";window.scrollTo({top:0,behavior:"smooth"});}
+function goHome(){content.classList.add("hidden");home.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+$("back").addEventListener("click",goHome);
+function addButton(label,fn,light=false){const b=document.createElement("button");b.className="action"+(light?" light":"");b.textContent=label;b.addEventListener("click",fn);body.appendChild(b);return b;}
+function show(type){
+ if(shayari[type]) return showShayari(type);
+ if(type==="riddle") return showRiddle();
+ if(type==="quiz"){quizIndex=0;score=0;return showQuiz();}
+ if(type==="games") return showGames();
+}
+$("tiles").addEventListener("click",e=>{const t=e.target.closest("[data-type]");if(t)show(t.dataset.type);});
+function showShayari(type){
+ const names={love:"❤️ प्यार भरी शायरी",sad:"💔 दर्द भरी शायरी",funny:"😂 मजेदार शायरी"};
+ openPage(names[type]);
+ const count=document.createElement("p");count.className="small";count.textContent=shayari[type].length+" शायरियाँ";body.appendChild(count);
+ shayari[type].forEach((q,i)=>{const d=document.createElement("div");d.className="quote";d.textContent=(i+1)+". "+q;body.appendChild(d);});
+ addButton("📋 सभी शायरी कॉपी करें",()=>copyText(shayari[type].join("\n\n")));
+}
+function copyText(text){
+ const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();
+ try{document.execCommand("copy");alert("कॉपी हो गया!");}catch(e){alert("कॉपी नहीं हो पाया।");}area.remove();
+}
+function showRiddle(){
+ openPage("🧩 पहेलियाँ");
+ const item=riddles[riddleIndex%riddles.length];riddleIndex++;
+ const counter=document.createElement("p");counter.className="small";counter.textContent="पहेली "+riddleIndex+" / "+riddles.length;body.appendChild(counter);
+ const q=document.createElement("div");q.className="quote";q.textContent=item[0];body.appendChild(q);
+ const ans=document.createElement("div");ans.className="answer hidden";ans.textContent="जवाब: "+item[1];body.appendChild(ans);
+ addButton("👀 जवाब देखें",()=>ans.classList.toggle("hidden"));
+ addButton("➡️ अगली पहेली",showRiddle,true);
+}
+function showQuiz(){
+ openPage("🧠 ज्ञान क्विज़");
+ if(quizIndex>=quiz.length){const d=document.createElement("div");d.className="quote";d.textContent="क्विज़ पूरा हुआ! 🎉\nआपका स्कोर: "+score+" / "+quiz.length;body.appendChild(d);addButton("🔄 दोबारा खेलें",()=>{quizIndex=0;score=0;showQuiz();});return;}
+ quizLocked=false;const item=quiz[quizIndex];
+ const c=document.createElement("p");c.className="small";c.textContent="सवाल "+(quizIndex+1)+" / "+quiz.length;body.appendChild(c);
+ const bar=document.createElement("div");bar.className="progress";const fill=document.createElement("div");fill.style.width=(quizIndex/quiz.length*100)+"%";bar.appendChild(fill);body.appendChild(bar);
+ const q=document.createElement("div");q.className="quote";q.textContent=item[0];body.appendChild(q);
+ const result=document.createElement("div");result.className="answer";body.appendChild(result);
+ const next=addButton("अगला सवाल →",()=>{quizIndex++;showQuiz();});next.classList.add("hidden");
+ item[1].forEach((op,i)=>{const b=addButton(op,()=>{if(quizLocked)return;quizLocked=true;if(i===item[2]){score++;result.textContent="सही जवाब! 🎉";}else{result.textContent="सही उत्तर: "+item[1][item[2]];}next.classList.remove("hidden");},true);});
+}
+function showGames(){
+ openPage("🎮 गेम ज़ोन");
+ body.appendChild(document.createTextNode("अपना पसंदीदा गेम चुनिए:"));
+ addButton("🔢 नंबर गेसिंग गेम",numberGame);
+ addButton("➕ गणित चैलेंज",mathGame,true);
+ addButton("🧠 याददाश्त गेम",memoryGame,true);
+}
+function numberGame(){
+ openPage("🔢 नंबर गेसिंग गेम");secret=Math.floor(Math.random()*20)+1;attempts=0;
+ const p=document.createElement("p");p.textContent="मैंने 1 से 20 के बीच एक नंबर सोचा है। अनुमान लगाइए।";body.appendChild(p);
+ const input=document.createElement("input");input.type="number";input.min="1";input.max="20";input.placeholder="अपना नंबर लिखें";input.style.cssText="padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;font-size:17px";body.appendChild(input);
+ const result=document.createElement("div");result.className="answer";body.appendChild(result);
+ addButton("जाँचें",()=>{const n=Number(input.value);if(!Number.isInteger(n)||n<1||n>20){result.textContent="1 से 20 के बीच नंबर लिखें।";return;}attempts++;if(n===secret){result.textContent="वाह! सही जवाब। प्रयास: "+attempts+" 🎉";}else result.textContent=n<secret?"थोड़ा बड़ा नंबर चुनिए।":"थोड़ा छोटा नंबर चुनिए।";});
+ addButton("नया नंबर",numberGame,true);
+}
+function mathGame(){
+ openPage("➕ गणित चैलेंज");mathA=Math.floor(Math.random()*20)+1;mathB=Math.floor(Math.random()*20)+1;
+ const q=document.createElement("div");q.className="quote";q.textContent=mathA+" + "+mathB+" = ?";body.appendChild(q);
+ const input=document.createElement("input");input.type="number";input.placeholder="उत्तर लिखें";input.style.cssText="padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;font-size:17px";body.appendChild(input);
+ const result=document.createElement("div");result.className="answer";body.appendChild(result);
+ addButton("उत्तर जाँचें",()=>{result.textContent=Number(input.value)===mathA+mathB?"बिल्कुल सही! 🌟":"फिर कोशिश करें।";});
+ addButton("नया सवाल",mathGame,true);
+}
+function memoryGame(){
+ openPage("🧠 याददाश्त गेम");const nums=Array.from({length:5},()=>Math.floor(Math.random()*9)+1);
+ const q=document.createElement("div");q.className="quote";q.textContent="इन अंकों को 5 सेकंड ध्यान से याद करें:\n\n"+nums.join("  •  ");body.appendChild(q);
+ const input=document.createElement("input");input.placeholder="याद किए हुए अंक इसी क्रम में लिखें";input.style.cssText="padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;font-size:17px";body.appendChild(input);
+ const result=document.createElement("div");result.className="answer";body.appendChild(result);
+ let seconds=5;const timer=document.createElement("p");timer.className="small";timer.textContent="याद करने का समय: 5 सेकंड";body.appendChild(timer);
+ const interval=setInterval(()=>{seconds--;timer.textContent=seconds>0?"याद करने का समय: "+seconds+" सेकंड":"अब अंक छिप गए! अपना जवाब लिखें।";if(seconds<=0){clearInterval(interval);q.textContent="अब याद किए हुए अंक लिखें।";}},1000);
+ addButton("जवाब जाँचें",()=>{if(input.value.replace(/\D/g,"")===nums.join(""))result.textContent="शानदार! आपकी याददाश्त अच्छी है। 🎉";else result.textContent="सही क्रम था: "+nums.join("");});
+}
+</script>
+</body>
+</html>
